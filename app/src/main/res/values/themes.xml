@@ -1,0 +1,3 @@
+<resources>
+<style name="Theme.VolumeBlaster" parent="android:Theme.Material.NoActionBar" />
+</resources>
