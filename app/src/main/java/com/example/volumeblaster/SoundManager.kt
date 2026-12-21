@@ -14,7 +14,8 @@ import kotlinx.coroutines.flow.asStateFlow
 enum class WeaponSound(val label: String, val rawResId: Int) {
 PISTOL("Pistol", R.raw.gunshot_pistol),
 SHOTGUN("Shotgun", R.raw.gunshot_shotgun),
-RIFLE("Rifle", R.raw.gunshot_rifle)
+RIFLE("Rifle", R.raw.gunshot_rifle),
+LASER("Laser", R.raw.gunshot_laser)
 }
 
 object BlasterState {
@@ -100,11 +101,11 @@ soundPool?.play(soundId, 1.0f, 1.0f, 1, 0, 1.0f)
 BlasterState.recordShot()
 
 if (BlasterState.hapticsEnabled.value) {
-triggerHaptic(context.applicationContext)
+triggerHaptic(context.applicationContext, weapon)
 }
 }
 
-private fun triggerHaptic(context: Context) {
+private fun triggerHaptic(context: Context, weapon: WeaponSound) {
 val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
 val manager = context.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as? VibratorManager
 manager?.defaultVibrator
@@ -114,7 +115,26 @@ context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
 } ?: return
 
 if (vibrator.hasVibrator()) {
-vibrator.vibrate(VibrationEffect.createOneShot(35L, VibrationEffect.DEFAULT_AMPLITUDE))
+val effect = when (weapon) {
+WeaponSound.RIFLE -> VibrationEffect.createOneShot(
+70L,
+255
+)
+WeaponSound.PISTOL -> VibrationEffect.createOneShot(
+30L,
+140
+)
+WeaponSound.LASER -> VibrationEffect.createOneShot(
+40L,
+180
+)
+WeaponSound.SHOTGUN -> VibrationEffect.createWaveform(
+longArrayOf(0L, 25L, 20L, 35L, 20L, 55L),
+intArrayOf(0, 160, 70, 220, 90, 255),
+-1
+)
+}
+vibrator.vibrate(effect)
 }
 }
 }

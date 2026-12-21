@@ -64,6 +64,24 @@ def synth_shot(
         samples[i] = math.tanh(val * drive)
     return samples
 
+def synth_laser(seed: int, duration: float) -> list[float]:
+    rng = random.Random(seed)
+    n = int(SAMPLE_RATE * duration)
+    samples = [0.0] * n
+    phase = 0.0
+    dt = 1.0 / SAMPLE_RATE
+
+    for i in range(n):
+        t = i * dt
+        freq = 150.0 + 1050.0 * math.exp(-t / 0.14)
+        phase += 2.0 * math.pi * freq * dt
+        envelope = math.exp(-t / 0.22)
+        attack_noise = rng.uniform(-1.0, 1.0) * math.exp(-t / 0.008)
+        tone = math.sin(phase) + 0.28 * math.sin(phase * 2.03)
+        samples[i] = math.tanh((tone * envelope + attack_noise * 0.35) * 1.4)
+
+    return samples
+
 def main() -> None:
     raw_dir = Path("app/src/main/res/raw")
     save_wav(
@@ -78,7 +96,8 @@ def main() -> None:
         raw_dir / "gunshot_rifle.wav",
         synth_shot(44, 0.55, 0.008, 1.8, 0.38, 0.045, 1.2, 0.15, 0.18, 0.40, 295.0, 55.0, 0.018, 0.035, 1.0, 1.7),
     )
-    print("Generated gunshot_pistol.wav, gunshot_shotgun.wav, gunshot_rifle.wav")
+    save_wav(raw_dir / "gunshot_laser.wav", synth_laser(45, 0.6))
+    print("Generated pistol, shotgun, rifle, and laser WAV sounds")
 
 if __name__ == "__main__":
     main()
