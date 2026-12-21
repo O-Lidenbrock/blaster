@@ -14,7 +14,8 @@ import kotlinx.coroutines.flow.asStateFlow
 enum class WeaponSound(val label: String, val rawResId: Int) {
 PISTOL("Pistol", R.raw.gunshot_pistol),
 SHOTGUN("Shotgun", R.raw.gunshot_shotgun),
-RIFLE("Rifle", R.raw.gunshot_rifle)
+RIFLE("Rifle", R.raw.gunshot_rifle),
+LASER("Laser", R.raw.gunshot_laser)
 }
 
 object BlasterState {
@@ -122,6 +123,10 @@ WeaponSound.RIFLE -> VibrationEffect.createOneShot(
 WeaponSound.PISTOL -> VibrationEffect.createOneShot(
 30L,
 140
+)
+WeaponSound.LASER -> VibrationEffect.createOneShot(
+40L,
+180
 )
 WeaponSound.SHOTGUN -> VibrationEffect.createWaveform(
 longArrayOf(0L, 25L, 20L, 35L, 20L, 55L),

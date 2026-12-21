@@ -18,7 +18,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate bundled gunshot WAV audio files
+      - name: Generate bundled weapon WAV audio files
         run: python3 scripts/generate_sounds.py
 
       - name: Set up JDK 17

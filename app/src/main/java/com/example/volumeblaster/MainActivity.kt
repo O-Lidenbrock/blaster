@@ -238,7 +238,7 @@ onCheckedChange = { BlasterState.setLockSystemVolume(it) }
 )
 SettingToggleRow(
 title = "Haptic Recoil",
-subtitle = "Rifle: strong, pistol: light, shotgun: shaky",
+subtitle = "Weapon-specific recoil, including a laser pulse",
 checked = haptics,
 onCheckedChange = { BlasterState.setHapticsEnabled(it) }
 )
