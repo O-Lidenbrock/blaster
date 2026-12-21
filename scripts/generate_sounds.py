@@ -82,6 +82,31 @@ def synth_laser(seed: int, duration: float) -> list[float]:
 
     return samples
 
+def synth_lightsaber(seed: int, duration: float) -> list[float]:
+    rng = random.Random(seed)
+    n = int(SAMPLE_RATE * duration)
+    samples = [0.0] * n
+    phase = 0.0
+    phase_upper = 0.0
+    dt = 1.0 / SAMPLE_RATE
+
+    for i in range(n):
+        t = i * dt
+        ignition = min(1.0, t / 0.045)
+        release = min(1.0, (duration - t) / 0.18)
+        envelope = ignition * release
+        wobble = 1.0 + 0.025 * math.sin(2.0 * math.pi * 6.0 * t)
+        freq = 112.0 * wobble
+        phase += 2.0 * math.pi * freq * dt
+        phase_upper += 2.0 * math.pi * (freq * 2.37 + 1.8 * math.sin(2.0 * math.pi * 3.2 * t)) * dt
+
+        ignition_crackle = rng.uniform(-1.0, 1.0) * math.exp(-t / 0.018)
+        hum = math.sin(phase) + 0.34 * math.sin(phase_upper)
+        airy_buzz = 0.06 * rng.uniform(-1.0, 1.0)
+        samples[i] = math.tanh((hum + airy_buzz + ignition_crackle * 0.65) * envelope * 1.25)
+
+    return samples
+
 def main() -> None:
     raw_dir = Path("app/src/main/res/raw")
     save_wav(
@@ -97,7 +122,8 @@ def main() -> None:
         synth_shot(44, 0.55, 0.008, 1.8, 0.38, 0.045, 1.2, 0.15, 0.18, 0.40, 295.0, 55.0, 0.018, 0.035, 1.0, 1.7),
     )
     save_wav(raw_dir / "gunshot_laser.wav", synth_laser(45, 0.6))
-    print("Generated pistol, shotgun, rifle, and laser WAV sounds")
+    save_wav(raw_dir / "gunshot_lightsaber.wav", synth_lightsaber(46, 1.1))
+    print("Generated pistol, shotgun, rifle, laser, and lightsaber WAV sounds")
 
 if __name__ == "__main__":
     main()

@@ -13,6 +13,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -103,6 +105,7 @@ return super.dispatchKeyEvent(event)
 }
 
 @Composable
+@OptIn(ExperimentalLayoutApi::class)
 fun VolumeBlasterScreen(
 onTestFire: () -> Unit,
 onOpenAccessibilitySettings: () -> Unit
@@ -199,9 +202,10 @@ fontSize = 14.sp,
 fontWeight = FontWeight.SemiBold,
 color = Color(0xFFE0E0E0)
 )
-Row(
+FlowRow(
 modifier = Modifier.fillMaxWidth(),
-horizontalArrangement = Arrangement.spacedBy(8.dp)
+horizontalArrangement = Arrangement.spacedBy(8.dp),
+verticalArrangement = Arrangement.spacedBy(8.dp)
 ) {
 WeaponSound.entries.forEach { weapon ->
 FilterChip(
