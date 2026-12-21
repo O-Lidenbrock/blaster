@@ -15,7 +15,8 @@ enum class WeaponSound(val label: String, val rawResId: Int) {
 PISTOL("Pistol", R.raw.gunshot_pistol),
 SHOTGUN("Shotgun", R.raw.gunshot_shotgun),
 RIFLE("Rifle", R.raw.gunshot_rifle),
-LASER("Laser", R.raw.gunshot_laser)
+LASER("Laser", R.raw.gunshot_laser),
+LIGHTSABER("Lightsaber", R.raw.gunshot_lightsaber)
 }
 
 object BlasterState {
@@ -127,6 +128,10 @@ WeaponSound.PISTOL -> VibrationEffect.createOneShot(
 WeaponSound.LASER -> VibrationEffect.createOneShot(
 40L,
 180
+)
+WeaponSound.LIGHTSABER -> VibrationEffect.createOneShot(
+55L,
+200
 )
 WeaponSound.SHOTGUN -> VibrationEffect.createWaveform(
 longArrayOf(0L, 25L, 20L, 35L, 20L, 55L),
